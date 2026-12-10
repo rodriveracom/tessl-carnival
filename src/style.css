@@ -54,12 +54,19 @@ a {
 .brand {
   display: inline-block;
   padding: 6px 18px;
-  border-radius: var(--radius);
+  border-radius: 999px;
   background: var(--color-background);
   color: var(--color-accent);
   font-size: 28px;
   font-weight: bold;
   text-decoration: none;
+}
+
+.brand::before,
+.brand::after {
+  content: '✿';
+  margin: 0 10px;
+  color: var(--color-stripeB);
 }
 
 main {
@@ -103,7 +110,7 @@ body[data-view='midway'] main {
   position: absolute;
   margin: 0;
   border: 2px solid var(--color-accent);
-  border-radius: var(--radius);
+  border-radius: calc(var(--radius) * 2);
   background: color-mix(in srgb, var(--color-background) 88%, transparent);
 }
 
@@ -146,8 +153,8 @@ body[data-view='midway'] main {
 }
 
 kbd {
-  padding: 1px 6px;
-  border-radius: 4px;
+  padding: 1px 8px;
+  border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-text);
   font-family: inherit;
@@ -233,8 +240,8 @@ kbd {
 
 .play {
   display: inline-block;
-  padding: 8px 20px;
-  border-radius: var(--radius);
+  padding: 8px 24px;
+  border-radius: 999px;
   background: var(--color-accent);
   color: var(--color-background);
   font-weight: bold;

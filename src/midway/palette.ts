@@ -3,27 +3,28 @@ import { theme } from '../carnival';
 const { colors } = theme;
 
 /**
- * The midway map's daytime palette. Tent reds, creams and golds come from the
+ * The midway map's pastel palette: a baby-blue to lavender sky, mint grass and
+ * pink paths. Tent reds, creams and golds come from the
  * carnival theme; the sky, grass, paths and other scenery shades only the map
  * uses live here.
  */
 export const palette = {
-  sky: '#38b4e6',
-  skyHigh: '#1f9bd6',
-  cloud: '#bfeafc',
-  cloudShade: '#94d8f4',
-  haze: '#5fc3b8',
+  sky: '#a8dcf5',
+  skyHigh: '#c3aef0',
+  cloud: '#ffffff',
+  cloudShade: '#f1e4fb',
+  haze: '#bfe8de',
 
-  grass: '#a5c43a',
-  grassDark: '#8aab2a',
-  grassEdge: '#7a9a22',
-  grassLight: '#b6d24c',
-  path: '#f3e28e',
-  pathShade: '#e2cd70',
-  hedge: '#6f9a2c',
-  hedgeDark: '#5a8122',
-  hedgeLight: '#86b236',
-  shadow: 'rgba(60, 90, 10, 0.28)',
+  grass: '#9fe0b4',
+  grassDark: '#86cf9e',
+  grassEdge: '#72bd8b',
+  grassLight: '#b8edc8',
+  path: '#ffe3ec',
+  pathShade: '#f7c6d6',
+  hedge: '#7cc99a',
+  hedgeDark: '#63b383',
+  hedgeLight: '#97dcae',
+  shadow: 'rgba(120, 80, 140, 0.22)',
 
   red: colors.stripeA,
   redShade: '#b8283a',
@@ -53,6 +54,6 @@ export const palette = {
   hairs: ['#3b2219', '#1b1035', '#a55728', '#e6c35c', '#6b4429'],
   shirts: [colors.water, '#7bd389', '#b48ee0', colors.danger, '#2b8ccc', colors.stripeB],
   pants: ['#2d3a6b', '#3b2a4f', '#5a4a3a'],
-  bunting: [colors.stripeA, colors.accent, '#2b8ccc', colors.stripeB],
-  balloons: [colors.stripeA, colors.accent, '#2b8ccc', colors.water, '#f59ac0'],
+  bunting: [colors.stripeA, colors.accent, '#f59ac0', '#c084fc', colors.stripeB],
+  balloons: ['#f59ac0', colors.accent, '#c084fc', colors.water, '#7bd389'],
 } as const;
