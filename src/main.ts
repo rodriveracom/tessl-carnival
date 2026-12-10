@@ -12,40 +12,40 @@ let stop: (() => void) | undefined;
 
 function bestText(game: CarnivalGame): string {
   const best = bestScore(game.id);
-  return best === undefined ? 'No scores yet' : `Best: ${best}`;
+  return best === undefined ? 'Sin puntos aún' : `Récord: ${best}`;
 }
 
 function renderMidway() {
   document.body.dataset.view = 'midway';
   app.innerHTML = `
     <section class="midway">
-      <canvas class="midway-map" aria-label="The carnival midway. Walk up to a booth to play its game."></canvas>
+      <canvas class="midway-map" aria-label="El paseo de la feria. Acércate a un puesto para jugar a su juego."></canvas>
       <p class="midway-help">
-        <kbd>WASD</kbd> or <kbd>arrows</kbd> to walk, or click where you want to go.
-        <kbd>E</kbd> to play.
+        <kbd>WASD</kbd> o <kbd>flechas</kbd> para caminar, o haz clic donde quieras ir.
+        <kbd>E</kbd> para jugar.
       </p>
       <p class="midway-credit">
-        Built with
+        Hecho con
         <a href="https://tessl.io/?utm_source=carnival&amp;utm_medium=midway-credit&amp;utm_campaign=tessl-carnival" target="_blank" rel="noopener">Tessl</a>
         <span class="midway-links">
-          <a href="${REPO_URL}" target="_blank" rel="noopener">Build your own</a>
+          <a href="${REPO_URL}" target="_blank" rel="noopener">Crea la tuya</a>
           <span class="midway-share" hidden>
-            · Share on
+            · Comparte en
             <a class="share-x" target="_blank" rel="noopener">X</a>
-            or
+            o
             <a class="share-linkedin" target="_blank" rel="noopener">LinkedIn</a>
           </span>
         </span>
       </p>
-      <nav class="midway-guide" aria-label="Booths">
-        <h2>Booths</h2>
+      <nav class="midway-guide" aria-label="Puestos">
+        <h2>Puestos</h2>
         <ul></ul>
       </nav>
       <div class="booth-card" aria-live="polite" hidden>
         <h2></h2>
         <p class="description"></p>
         <p class="best"></p>
-        <a class="play">Play</a>
+        <a class="play">Jugar</a>
       </div>
     </section>`;
 
@@ -71,9 +71,9 @@ function renderMidway() {
     const game = booth?.gameId ? registry.get(booth.gameId) : undefined;
     card.hidden = booth === undefined;
     card.classList.toggle('closed', booth !== undefined && !game);
-    card.querySelector('h2')!.textContent = game?.name ?? 'Coming soon';
+    card.querySelector('h2')!.textContent = game?.name ?? 'Muy pronto';
     card.querySelector('.description')!.textContent =
-      game?.description ?? 'This booth is waiting for a game. Build one and it opens here.';
+      game?.description ?? 'Este puesto espera un juego. Crea uno y abrirá aquí.';
     card.querySelector('.best')!.textContent = game ? bestText(game) : '';
     const link = card.querySelector<HTMLAnchorElement>('.play')!;
     link.hidden = !game;
@@ -93,7 +93,7 @@ function renderGame(game: CarnivalGame) {
   app.innerHTML = `
     <section class="game">
       <div class="game-header">
-        <a href="#/">← Back to the midway</a>
+        <a href="#/">← Volver al paseo</a>
         <h1></h1>
       </div>
       <canvas></canvas>
